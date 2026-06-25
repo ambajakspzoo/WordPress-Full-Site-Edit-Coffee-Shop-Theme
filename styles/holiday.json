@@ -1,0 +1,35 @@
+{
+	"$schema": "https://schemas.wp.org/wp/6.7/theme.json",
+	"version": 3,
+	"title": "Holiday",
+	"slug": "holiday",
+	"settings": {
+		"color": {
+			"palette": [
+				{ "slug": "espresso", "color": "#2F1810", "name": "Espresso" },
+				{ "slug": "roast", "color": "#8B2E2E", "name": "Roast" },
+				{ "slug": "latte", "color": "#C4A882", "name": "Latte" },
+				{ "slug": "cream", "color": "#F0EBE3", "name": "Cream" },
+				{ "slug": "foam", "color": "#FFFCF7", "name": "Foam" },
+				{ "slug": "sage", "color": "#2F4F3E", "name": "Sage" }
+			]
+		}
+	},
+	"styles": {
+		"color": {
+			"background": "var(--wp--preset--color--cream)",
+			"text": "var(--wp--preset--color--espresso)"
+		},
+		"elements": {
+			"heading": {
+				"color": { "text": "var(--wp--preset--color--roast)" }
+			},
+			"button": {
+				"color": {
+					"background": "var(--wp--preset--color--sage)",
+					"text": "var(--wp--preset--color--foam)"
+				}
+			}
+		}
+	}
+}

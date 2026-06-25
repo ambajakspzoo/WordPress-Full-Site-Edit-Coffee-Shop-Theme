@@ -1,0 +1,471 @@
+/*
+Theme Name: Brew & Bean
+Theme URI: https://coffee-shop-wp.ddev.site
+Author: Brew & Bean
+Description: A warm, minimal Full Site Editing theme for a neighborhood coffee shop. Includes custom Gutenberg blocks built with React.
+Version: 1.2.0
+Requires at least: 6.4
+Tested up to: 7.0
+Requires PHP: 8.0
+License: GNU General Public License v2 or later
+License URI: http://www.gnu.org/licenses/gpl-2.0.html
+Text Domain: brew-bean
+Tags: full-site-editing, block-patterns, block-styles, custom-colors, food-and-drink
+*/
+
+/* ── Spacing scale (matches theme.json) ─────────────── */
+:root {
+	--bb-space-xs: var(--wp--preset--spacing--20, 0.5rem);
+	--bb-space-sm: var(--wp--preset--spacing--30, 1rem);
+	--bb-space-md: var(--wp--preset--spacing--40, 1.5rem);
+	--bb-space-lg: var(--wp--preset--spacing--50, 2rem);
+	--bb-space-xl: var(--wp--preset--spacing--60, 3rem);
+	--bb-space-2xl: var(--wp--preset--spacing--70, 4rem);
+	--bb-section-x: var(--wp--preset--spacing--50, 2rem);
+	--bb-section-y: var(--wp--preset--spacing--70, 4rem);
+	--bb-section-gap: var(--wp--preset--spacing--70, 4rem);
+}
+
+@media (max-width: 782px) {
+	:root {
+		--bb-section-x: var(--wp--preset--spacing--40, 1.5rem);
+		--bb-section-y: var(--wp--preset--spacing--60, 3rem);
+		--bb-section-gap: var(--wp--preset--spacing--60, 3rem);
+	}
+}
+
+/* ── Layout shells ──────────────────────────────────── */
+.bb-main {
+	padding-bottom: var(--bb-section-y) !important;
+}
+
+.bb-main:not(.bb-main--hero-first) {
+	padding-top: var(--bb-section-y) !important;
+}
+
+.bb-main > .wp-block-post-content {
+	display: flex;
+	flex-direction: column;
+	gap: var(--bb-section-gap);
+}
+
+.bb-main > .wp-block-post-content > * {
+	margin-bottom: 0 !important;
+	margin-top: 0 !important;
+}
+
+/* Full-width homepage: inset non-full blocks only */
+.bb-main--hero-first > .wp-block-post-content > *:not(.alignfull) {
+	box-sizing: border-box;
+	margin-left: auto;
+	margin-right: auto;
+	max-width: var(--wp--style--global--wide-size, 100%);
+	padding-left: var(--bb-section-x);
+	padding-right: var(--bb-section-x);
+	width: 100%;
+}
+
+.bb-part {
+	padding-left: var(--bb-section-x) !important;
+	padding-right: var(--bb-section-x) !important;
+}
+
+/* Custom blocks: full width within their container */
+.wp-block-brew-bean-menu:not(.alignfull),
+.wp-block-brew-bean-gallery:not(.alignfull),
+.wp-block-brew-bean-testimonials:not(.alignfull) {
+	box-sizing: border-box;
+	margin-left: auto;
+	margin-right: auto;
+	max-width: 100%;
+	width: 100%;
+}
+
+.wp-block-brew-bean-opening-hours:not(.alignfull) {
+	margin-left: auto;
+	margin-right: auto;
+	width: 100%;
+}
+
+.wp-block-brew-bean-hero.alignfull {
+	margin-left: 0;
+	margin-right: 0;
+	max-width: none;
+}
+
+/* Last paragraph in a group shouldn't double-gap */
+.wp-block-group > p:last-child,
+.wp-block-group > .wp-block-paragraph:last-child {
+	margin-bottom: 0;
+}
+
+/* ── Header ─────────────────────────────────────────── */
+.bb-sticky-header {
+	box-shadow: 0 1px 0 var(--wp--preset--color--latte, #c4a882);
+	position: sticky;
+	top: 0;
+	z-index: 100;
+}
+
+.bb-announcement-bar p {
+	margin: 0;
+}
+
+/* Template part vertical rhythm */
+.bb-part > .wp-block-heading:first-child,
+.bb-part > .wp-block-paragraph:first-child {
+	margin-top: 0;
+}
+
+.bb-part > .wp-block-heading:last-child,
+.bb-part > .wp-block-paragraph:last-child,
+.bb-part > .wp-block-buttons:last-child {
+	margin-bottom: 0;
+}
+
+.bb-part .wp-block-buttons {
+	margin-top: var(--bb-space-md);
+}
+
+/* ── Block style variations ─────────────────────────── */
+.is-style-bb-outline .wp-block-button__link {
+	background: transparent !important;
+	border: 2px solid var(--wp--preset--color--roast, #6f4e37);
+	color: var(--wp--preset--color--roast, #6f4e37) !important;
+}
+
+.is-style-bb-outline .wp-block-button__link:hover {
+	background: var(--wp--preset--color--cream, #f5f0e8) !important;
+}
+
+.is-style-bb-ghost .wp-block-button__link {
+	background: transparent !important;
+	border: 1px solid rgba(255, 252, 247, 0.4);
+	color: var(--wp--preset--color--foam, #fffcf7) !important;
+}
+
+.is-style-bb-card {
+	background: var(--wp--preset--color--cream, #f5f0e8);
+	border-radius: 8px;
+	padding: var(--bb-space-lg);
+}
+
+.is-style-bb-pullquote {
+	border-left: 4px solid var(--wp--preset--color--roast, #6f4e37);
+	font-family: var(--wp--preset--font-family--heading, "Playfair Display", serif);
+	font-size: var(--wp--preset--font-size--x-large, 1.75rem);
+	font-style: italic;
+	margin-bottom: var(--bb-space-md);
+	margin-top: var(--bb-space-lg);
+	padding-left: var(--bb-space-lg);
+}
+
+/* ── FAQ ────────────────────────────────────────────── */
+.bb-faq details {
+	border-bottom: 1px solid var(--wp--preset--color--latte, #c4a882);
+	padding: var(--bb-space-sm) 0;
+}
+
+.bb-faq details:last-child {
+	border-bottom: none;
+}
+
+.bb-faq summary {
+	cursor: pointer;
+	font-family: var(--wp--preset--font-family--heading, "Playfair Display", serif);
+	font-weight: 600;
+	list-style: none;
+	margin-bottom: 0;
+}
+
+.bb-faq summary::-webkit-details-marker {
+	display: none;
+}
+
+.bb-faq details[open] summary {
+	margin-bottom: var(--bb-space-xs);
+}
+
+.bb-faq details p {
+	margin-bottom: 0;
+}
+
+/* ── Blog ───────────────────────────────────────────── */
+.bb-blog > .wp-block-query-title {
+	margin-bottom: var(--bb-space-md);
+	text-align: center;
+}
+
+.bb-blog > .wp-block-term-description {
+	margin-bottom: var(--bb-space-lg);
+	text-align: center;
+}
+
+.bb-blog {
+	padding-left: 0;
+	padding-right: 0;
+}
+
+.bb-blog-hero {
+	border-bottom: 1px solid var(--wp--preset--color--latte, #c4a882);
+	margin-bottom: var(--bb-space-xl);
+	padding-bottom: var(--bb-space-xl);
+}
+
+.bb-blog-hero h1 {
+	margin-bottom: var(--bb-space-sm);
+}
+
+.bb-blog-hero p {
+	margin-bottom: 0;
+}
+
+.bb-blog-card {
+	background: var(--wp--preset--color--cream, #f5f0e8);
+	border-radius: 8px;
+	display: flex;
+	flex-direction: column;
+	height: 100%;
+	overflow: hidden;
+	transition: box-shadow 0.2s ease, transform 0.2s ease;
+}
+
+.bb-blog-card__body {
+	display: flex;
+	flex: 1;
+	flex-direction: column;
+	gap: var(--bb-space-xs);
+	padding: var(--bb-space-md);
+}
+
+.bb-blog-card__body > * {
+	margin-bottom: 0 !important;
+	margin-top: 0 !important;
+}
+
+.bb-blog-card__body .wp-block-post-title {
+	font-family: var(--wp--preset--font-family--heading, "Playfair Display", serif);
+}
+
+.bb-blog-card__body .wp-block-post-title a {
+	color: var(--wp--preset--color--espresso, #3b2314);
+	text-decoration: none;
+}
+
+.bb-blog-card__body .wp-block-post-title a:hover {
+	color: var(--wp--preset--color--roast, #6f4e37);
+}
+
+.bb-blog-card:hover {
+	box-shadow: 0 8px 24px rgba(59, 35, 20, 0.1);
+	transform: translateY(-2px);
+}
+
+.bb-blog-card__image {
+	margin: 0;
+	overflow: hidden;
+}
+
+.bb-blog-card__image img {
+	display: block;
+	height: 100%;
+	object-fit: cover;
+	transition: transform 0.3s ease;
+	width: 100%;
+}
+
+.bb-blog-card:hover .bb-block-card__image img,
+.bb-blog-card:hover .bb-blog-card__image img {
+	transform: scale(1.03);
+}
+
+.bb-blog-card__terms {
+	margin: 0;
+}
+
+.bb-blog-card__terms a {
+	background: var(--wp--preset--color--roast, #6f4e37);
+	border-radius: 999px;
+	color: var(--wp--preset--color--foam, #fffcf7);
+	display: inline-block;
+	font-size: 0.75rem;
+	font-weight: 600;
+	letter-spacing: 0.03em;
+	padding: 0.2rem 0.75rem;
+	text-decoration: none;
+	text-transform: uppercase;
+}
+
+.bb-blog-card__date {
+	color: var(--wp--preset--color--roast, #6f4e37);
+	margin: 0;
+	opacity: 0.8;
+}
+
+.bb-blog-card__excerpt {
+	color: var(--wp--preset--color--roast, #6f4e37);
+	flex: 1;
+	margin: 0;
+}
+
+.bb-blog-card__excerpt a {
+	color: var(--wp--preset--color--espresso, #3b2314);
+	font-weight: 600;
+	text-decoration: none;
+}
+
+.bb-blog-card__excerpt a:hover {
+	text-decoration: underline;
+}
+
+.bb-blog-card--compact .bb-blog-card__body {
+	padding: var(--bb-space-sm) var(--bb-space-md) var(--bb-space-md);
+}
+
+.bb-blog-card:not(:has(.bb-blog-card__image img))::before {
+	background: linear-gradient(
+		135deg,
+		var(--wp--preset--color--latte, #c4a882),
+		var(--wp--preset--color--roast, #6f4e37)
+	);
+	content: "";
+	display: block;
+	height: 180px;
+}
+
+.bb-blog-grid.wp-block-post-template {
+	gap: var(--bb-space-lg) !important;
+}
+
+.bb-blog-pagination {
+	gap: var(--bb-space-sm);
+	margin-top: var(--bb-space-xl) !important;
+}
+
+.bb-blog-pagination .wp-block-query-pagination-previous,
+.bb-blog-pagination .wp-block-query-pagination-next,
+.bb-blog-pagination .page-numbers {
+	border: 1px solid var(--wp--preset--color--latte, #c4a882);
+	border-radius: 4px;
+	color: var(--wp--preset--color--espresso, #3b2314);
+	padding: 0.4rem 0.85rem;
+	text-decoration: none;
+}
+
+.bb-blog-pagination .page-numbers.current {
+	background: var(--wp--preset--color--roast, #6f4e37);
+	border-color: var(--wp--preset--color--roast, #6f4e37);
+	color: var(--wp--preset--color--foam, #fffcf7);
+}
+
+@media (max-width: 900px) {
+	.bb-blog-grid.wp-block-post-template {
+		grid-template-columns: repeat(2, 1fr) !important;
+	}
+}
+
+@media (max-width: 600px) {
+	.bb-blog-grid.wp-block-post-template {
+		grid-template-columns: 1fr !important;
+	}
+}
+
+/* Single post */
+.bb-blog-single {
+	padding-left: 0;
+	padding-right: 0;
+}
+
+.bb-blog-single__back {
+	margin-bottom: var(--bb-space-md);
+}
+
+.bb-blog-single__back a {
+	color: var(--wp--preset--color--roast, #6f4e37);
+	font-size: var(--wp--preset--font-size--small, 0.875rem);
+	font-weight: 600;
+	text-decoration: none;
+}
+
+.bb-blog-single__back a:hover {
+	text-decoration: underline;
+}
+
+.bb-blog-single__header {
+	margin-bottom: var(--bb-space-lg);
+}
+
+.bb-blog-single__header .wp-block-post-title {
+	margin-bottom: var(--bb-space-md);
+}
+
+.bb-blog-single .wp-block-post-content {
+	font-size: var(--wp--preset--font-size--large, 1.125rem);
+	line-height: 1.75;
+}
+
+.bb-blog-single .wp-block-post-content > *:last-child {
+	margin-bottom: 0;
+}
+
+.bb-blog-single .wp-block-query {
+	margin-top: var(--bb-space-xl);
+}
+
+.bb-blog-single .wp-block-query .wp-block-heading {
+	margin-bottom: var(--bb-space-lg);
+}
+
+/* ── Sidebar layout (FSE) ───────────────────────────── */
+.bb-with-sidebar {
+	align-items: flex-start;
+}
+
+.bb-sidebar-column {
+	position: sticky;
+	top: 5rem;
+}
+
+.bb-sidebar {
+	display: flex;
+	flex-direction: column;
+	gap: var(--bb-space-lg);
+}
+
+.bb-sidebar__widget {
+	background: var(--wp--preset--color--cream, #f5f0e8);
+	border-radius: 8px;
+	padding: var(--bb-space-md);
+}
+
+.bb-sidebar__widget .wp-block-heading {
+	margin-bottom: var(--bb-space-sm);
+}
+
+.bb-sidebar .wp-block-search,
+.bb-sidebar .wp-block-categories,
+.bb-sidebar .wp-block-latest-posts,
+.bb-sidebar .wp-block-tag-cloud {
+	margin: 0;
+}
+
+.bb-sidebar .widget-title,
+.bb-sidebar .wp-block-heading {
+	font-family: var(--wp--preset--font-family--heading, "Playfair Display", serif);
+	font-size: var(--wp--preset--font-size--medium, 1rem);
+}
+
+@media (max-width: 900px) {
+	.bb-with-sidebar {
+		flex-direction: column !important;
+	}
+
+	.bb-with-sidebar > .wp-block-column {
+		flex-basis: 100% !important;
+	}
+
+	.bb-sidebar-column {
+		position: static;
+		width: 100%;
+	}
+}

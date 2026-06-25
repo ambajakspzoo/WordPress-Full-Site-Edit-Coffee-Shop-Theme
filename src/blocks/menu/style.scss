@@ -1,0 +1,189 @@
+.brew-bean-menu {
+	margin: 0 auto;
+	max-width: 100%;
+	padding: 0;
+	width: 100%;
+}
+
+.brew-bean-menu__title {
+	font-family: var(
+		--wp--preset--font-family--heading,
+		"Playfair Display",
+		serif
+	);
+	font-size: var(--wp--preset--font-size--xx-large, 2.5rem);
+	margin: 0 0 var(--wp--preset--spacing--40, 1.5rem);
+	text-align: center;
+}
+
+.brew-bean-menu__intro {
+	color: var(--wp--preset--color--roast, #6f4e37);
+	margin: 0 0 var(--wp--preset--spacing--50, 2rem);
+	text-align: center;
+}
+
+.brew-bean-menu__filters {
+	display: flex;
+	flex-wrap: wrap;
+	gap: var(--wp--preset--spacing--20, 0.5rem);
+	justify-content: center;
+	margin-bottom: var(--wp--preset--spacing--50, 2rem);
+}
+
+.brew-bean-menu__filter {
+	background: transparent;
+	border: 1px solid var(--wp--preset--color--latte, #c4a882);
+	border-radius: 999px;
+	color: var(--wp--preset--color--espresso, #3b2314);
+	cursor: pointer;
+	font-family: inherit;
+	font-size: var(--wp--preset--font-size--small, 0.875rem);
+	font-weight: 600;
+	padding: 0.5rem 1.25rem;
+	transition: background 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+
+	&:hover {
+		border-color: var(--wp--preset--color--roast, #6f4e37);
+	}
+
+	&.is-active {
+		background: var(--wp--preset--color--roast, #6f4e37);
+		border-color: var(--wp--preset--color--roast, #6f4e37);
+		color: var(--wp--preset--color--foam, #fffcf7);
+	}
+}
+
+.brew-bean-menu__items {
+	display: grid;
+	gap: var(--wp--preset--spacing--40, 1.5rem);
+}
+
+.brew-bean-menu__items--cols-1 {
+	grid-template-columns: 1fr;
+}
+
+.brew-bean-menu__items--cols-2 {
+	grid-template-columns: repeat(2, 1fr);
+}
+
+.brew-bean-menu__items--cols-3 {
+	grid-template-columns: repeat(3, 1fr);
+}
+
+@media (max-width: 768px) {
+	.brew-bean-menu__items--cols-2,
+	.brew-bean-menu__items--cols-3 {
+		grid-template-columns: 1fr;
+	}
+}
+
+.brew-bean-menu__item {
+	border-bottom: 1px solid var(--wp--preset--color--latte, #c4a882);
+	margin: 0;
+	padding-bottom: var(--wp--preset--spacing--40, 1.5rem);
+}
+
+.brew-bean-menu__item:last-child {
+	border-bottom: none;
+	padding-bottom: 0;
+}
+
+.brew-bean-menu__photo img {
+	border-radius: 6px;
+	display: block;
+	height: auto;
+	margin-bottom: var(--wp--preset--spacing--30, 1rem);
+	width: 100%;
+}
+
+.brew-bean-menu__item-header {
+	align-items: baseline;
+	display: flex;
+	gap: var(--wp--preset--spacing--30, 1rem);
+	justify-content: space-between;
+	margin-bottom: var(--wp--preset--spacing--20, 0.5rem);
+}
+
+.brew-bean-menu__item-name {
+	font-family: var(
+		--wp--preset--font-family--heading,
+		"Playfair Display",
+		serif
+	);
+	font-size: var(--wp--preset--font-size--large, 1.25rem);
+	font-weight: 600;
+	margin: 0;
+}
+
+.brew-bean-menu__item-price {
+	color: var(--wp--preset--color--roast, #6f4e37);
+	font-weight: 600;
+	white-space: nowrap;
+}
+
+.brew-bean-menu__item-description {
+	color: var(--wp--preset--color--roast, #6f4e37);
+	font-size: var(--wp--preset--font-size--small, 0.875rem);
+	line-height: 1.5;
+	margin: 0;
+}
+
+.brew-bean-menu__app--loading {
+	min-height: 280px;
+}
+
+.brew-bean-menu__items-panel {
+	min-height: 240px;
+	position: relative;
+}
+
+.brew-bean-menu__spinner-wrap {
+	align-items: center;
+	display: flex;
+	flex-direction: column;
+	gap: var(--wp--preset--spacing--30, 1rem);
+	justify-content: center;
+	min-height: 240px;
+	padding: var(--wp--preset--spacing--40, 1.5rem) 0;
+}
+
+.brew-bean-menu__spinner {
+	animation: brew-bean-spin 0.75s linear infinite;
+	border: 3px solid var(--wp--preset--color--latte, #c4a882);
+	border-radius: 50%;
+	border-top-color: var(--wp--preset--color--roast, #6f4e37);
+	display: block;
+	height: 40px;
+	width: 40px;
+}
+
+.brew-bean-menu__spinner-label {
+	color: var(--wp--preset--color--roast, #6f4e37);
+	font-size: var(--wp--preset--font-size--small, 0.875rem);
+	margin: 0;
+}
+
+@keyframes brew-bean-spin {
+	to {
+		transform: rotate(360deg);
+	}
+}
+
+.brew-bean-menu__status,
+.brew-bean-menu__empty {
+	color: var(--wp--preset--color--roast, #6f4e37);
+	font-style: italic;
+	margin: 0;
+	text-align: center;
+}
+
+.brew-bean-menu__status--error {
+	color: #9b2c2c;
+	font-style: normal;
+}
+
+.brew-bean-menu__app--editor {
+	border: 1px dashed var(--wp--preset--color--latte, #c4a882);
+	border-radius: 8px;
+	padding: var(--wp--preset--spacing--40, 1.5rem);
+}

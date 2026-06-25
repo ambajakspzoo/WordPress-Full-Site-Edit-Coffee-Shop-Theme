@@ -1,0 +1,36 @@
+<!-- wp:template-part {"slug":"announcement-bar","area":"header"} /-->
+<!-- wp:template-part {"slug":"header","area":"header"} /-->
+
+<!-- wp:group {"tagName":"main","className":"bb-main bb-blog bb-part","style":{"spacing":{"blockGap":"var:preset|spacing|60"}},"layout":{"type":"default"}} -->
+<main class="wp-block-group bb-main bb-blog bb-part">
+	<!-- wp:query {"queryId":1,"query":{"perPage":10,"pages":0,"offset":0,"postType":"post","order":"desc","orderBy":"date","author":"","search":"","exclude":[],"sticky":"","inherit":true}} -->
+	<div class="wp-block-query bb-blog-query">
+		<!-- wp:post-template {"className":"bb-blog-grid","style":{"spacing":{"blockGap":"var:preset|spacing|50"}},"layout":{"type":"grid","columnCount":3}} -->
+			<!-- wp:group {"className":"bb-blog-card","layout":{"type":"default"}} -->
+			<div class="wp-block-group bb-blog-card">
+				<!-- wp:post-featured-image {"isLink":true,"aspectRatio":"4/3","className":"bb-blog-card__image"} /-->
+
+				<!-- wp:group {"className":"bb-blog-card__body","layout":{"type":"default"}} -->
+				<div class="wp-block-group bb-blog-card__body">
+					<!-- wp:post-terms {"term":"category","className":"bb-blog-card__terms"} /-->
+					<!-- wp:post-title {"isLink":true,"level":3,"fontSize":"large"} /-->
+					<!-- wp:post-date {"format":"M j, Y","fontSize":"small","className":"bb-blog-card__date"} /-->
+					<!-- wp:post-excerpt {"moreText":"Read article →","excerptLength":22,"className":"bb-blog-card__excerpt"} /-->
+				</div>
+				<!-- /wp:group -->
+			</div>
+			<!-- /wp:group -->
+		<!-- /wp:post-template -->
+
+		<!-- wp:query-pagination {"className":"bb-blog-pagination","layout":{"type":"flex","justifyContent":"center"},"style":{"spacing":{"margin":{"top":"var:preset|spacing|60"}}}} -->
+			<!-- wp:query-pagination-previous /-->
+			<!-- wp:query-pagination-numbers /-->
+			<!-- wp:query-pagination-next /-->
+		<!-- /wp:query-pagination -->
+	</div>
+	<!-- /wp:query -->
+</main>
+<!-- /wp:group -->
+
+<!-- wp:template-part {"slug":"newsletter","area":"footer"} /-->
+<!-- wp:template-part {"slug":"footer","area":"footer"} /-->

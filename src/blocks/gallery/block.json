@@ -1,0 +1,35 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "brew-bean/gallery",
+	"version": "1.0.0",
+	"title": "Gallery",
+	"category": "brew-bean",
+	"icon": "format-gallery",
+	"description": "A photo gallery for your coffee shop.",
+	"keywords": [ "gallery", "photos", "images" ],
+	"textdomain": "brew-bean",
+	"attributes": {
+		"title": {
+			"type": "string",
+			"default": "Inside the Shop"
+		},
+		"images": {
+			"type": "array",
+			"default": [],
+			"items": {
+				"type": "object"
+			}
+		},
+		"columns": {
+			"type": "number",
+			"default": 3
+		}
+	},
+	"supports": {
+		"html": false,
+		"align": [ "wide", "full" ]
+	},
+	"editorScript": "file:./index.js",
+	"style": "file:./style-index.css"
+}

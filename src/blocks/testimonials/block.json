@@ -1,0 +1,33 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "brew-bean/testimonials",
+	"version": "1.0.0",
+	"title": "Testimonials",
+	"category": "brew-bean",
+	"icon": "format-quote",
+	"description": "A slider of customer testimonials from the Testimonials post type.",
+	"keywords": [ "testimonials", "reviews", "quotes", "slider" ],
+	"textdomain": "brew-bean",
+	"attributes": {
+		"title": {
+			"type": "string",
+			"default": "What Our Guests Say"
+		},
+		"autoplay": {
+			"type": "boolean",
+			"default": true
+		},
+		"autoplaySpeed": {
+			"type": "number",
+			"default": 6
+		}
+	},
+	"supports": {
+		"html": false,
+		"align": [ "wide", "full" ]
+	},
+	"editorScript": "file:./index.js",
+	"viewScript": "file:./view.js",
+	"style": "file:./style-index.css"
+}

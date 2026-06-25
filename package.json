@@ -1,0 +1,14 @@
+{
+	"name": "brew-bean-theme",
+	"version": "1.0.0",
+	"private": true,
+	"scripts": {
+		"build": "wp-scripts build && npm run copy-block-assets",
+		"copy-block-assets": "npm run copy-block-json",
+		"copy-block-json": "cp build/blocks/hero/block.json build/hero/ && cp build/blocks/menu/block.json build/menu/ && cp build/blocks/opening-hours/block.json build/opening-hours/ && cp build/blocks/gallery/block.json build/gallery/ && cp build/blocks/testimonials/block.json build/testimonials/",
+		"start": "wp-scripts start"
+	},
+	"devDependencies": {
+		"@wordpress/scripts": "^30.0.0"
+	}
+}

@@ -1,0 +1,31 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "brew-bean/opening-hours",
+	"version": "1.0.0",
+	"title": "Opening Hours",
+	"category": "brew-bean",
+	"icon": "clock",
+	"description": "Display your coffee shop opening hours.",
+	"keywords": [ "hours", "schedule", "open" ],
+	"textdomain": "brew-bean",
+	"attributes": {
+		"weekdayHours": {
+			"type": "string",
+			"default": "Mon – Fri: 7:00 AM – 6:00 PM"
+		},
+		"saturdayHours": {
+			"type": "string",
+			"default": "Saturday: 8:00 AM – 5:00 PM"
+		},
+		"sundayHours": {
+			"type": "string",
+			"default": "Sunday: 8:00 AM – 3:00 PM"
+		}
+	},
+	"supports": {
+		"html": false
+	},
+	"editorScript": "file:./index.js",
+	"style": "file:./style-index.css"
+}

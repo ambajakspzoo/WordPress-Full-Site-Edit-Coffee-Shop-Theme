@@ -1,0 +1,19 @@
+.brew-bean-hours {
+	background: var(--wp--preset--color--cream, #f5f0e8);
+	border-radius: 8px;
+	margin: 0 auto;
+	max-width: 400px;
+	padding: var(--wp--preset--spacing--40, 1.5rem)
+		var(--wp--preset--spacing--50, 2rem);
+	text-align: center;
+	width: 100%;
+}
+
+.brew-bean-hours__row {
+	font-size: var(--wp--preset--font-size--medium, 1rem);
+	margin: 0 0 var(--wp--preset--spacing--30, 1rem);
+
+	&:last-child {
+		margin-bottom: 0;
+	}
+}

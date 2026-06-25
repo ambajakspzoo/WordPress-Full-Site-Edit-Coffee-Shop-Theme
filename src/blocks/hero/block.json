@@ -1,0 +1,36 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "brew-bean/hero",
+	"version": "1.0.0",
+	"title": "Coffee Shop Hero",
+	"category": "brew-bean",
+	"icon": "coffee",
+	"description": "A welcoming hero banner for your coffee shop.",
+	"keywords": [ "hero", "coffee", "banner" ],
+	"textdomain": "brew-bean",
+	"attributes": {
+		"title": {
+			"type": "string",
+			"default": "Brew & Bean"
+		},
+		"tagline": {
+			"type": "string",
+			"default": "Fresh roasted coffee, baked goods, and good company."
+		},
+		"ctaText": {
+			"type": "string",
+			"default": "View Menu"
+		},
+		"ctaUrl": {
+			"type": "string",
+			"default": "#menu"
+		}
+	},
+	"supports": {
+		"align": [ "full", "wide" ],
+		"html": false
+	},
+	"editorScript": "file:./index.js",
+	"style": "file:./style-index.css"
+}

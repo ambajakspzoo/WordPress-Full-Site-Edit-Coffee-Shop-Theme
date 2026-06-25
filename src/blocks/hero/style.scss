@@ -1,0 +1,66 @@
+.brew-bean-hero {
+	align-items: center;
+	background: linear-gradient(
+		135deg,
+		var(--wp--preset--color--espresso, #3b2314) 0%,
+		var(--wp--preset--color--roast, #6f4e37) 100%
+	);
+	color: var(--wp--preset--color--foam, #fffcf7);
+	display: flex;
+	justify-content: center;
+	margin: 0;
+	min-height: 420px;
+	padding: var(--wp--preset--spacing--70, 4rem)
+		var(--wp--preset--spacing--50, 2rem);
+	text-align: center;
+}
+
+.brew-bean-hero__inner {
+	max-width: 640px;
+}
+
+.brew-bean-hero__title {
+	color: inherit;
+	font-family: var(
+		--wp--preset--font-family--heading,
+		"Playfair Display",
+		serif
+	);
+	font-size: var(--wp--preset--font-size--xx-large, 2.5rem);
+	font-weight: 600;
+	line-height: 1.15;
+	margin: 0 0 var(--wp--preset--spacing--40, 1.5rem);
+}
+
+.brew-bean-hero__tagline {
+	font-size: var(--wp--preset--font-size--large, 1.25rem);
+	line-height: 1.5;
+	margin: 0 0 var(--wp--preset--spacing--50, 2rem);
+	opacity: 0.92;
+}
+
+.brew-bean-hero__cta {
+	background: var(--wp--preset--color--cream, #f5f0e8);
+	border-radius: 4px;
+	color: var(--wp--preset--color--espresso, #3b2314);
+	display: inline-block;
+	font-weight: 600;
+	margin: 0;
+	padding: 0.75rem 1.75rem;
+	text-decoration: none;
+	transition: background 0.2s ease, transform 0.2s ease;
+
+	&:hover {
+		background: var(--wp--preset--color--foam, #fffcf7);
+		color: var(--wp--preset--color--espresso, #3b2314);
+		transform: translateY(-1px);
+	}
+}
+
+@media (max-width: 782px) {
+	.brew-bean-hero {
+		min-height: 320px;
+		padding: var(--wp--preset--spacing--60, 3rem)
+			var(--wp--preset--spacing--40, 1.5rem);
+	}
+}

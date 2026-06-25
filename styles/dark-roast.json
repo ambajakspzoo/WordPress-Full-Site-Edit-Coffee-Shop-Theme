@@ -1,0 +1,38 @@
+{
+	"$schema": "https://schemas.wp.org/wp/6.7/theme.json",
+	"version": 3,
+	"title": "Dark Roast",
+	"slug": "dark-roast",
+	"settings": {
+		"color": {
+			"palette": [
+				{ "slug": "espresso", "color": "#1A0F08", "name": "Espresso" },
+				{ "slug": "roast", "color": "#4A3224", "name": "Roast" },
+				{ "slug": "latte", "color": "#8B7355", "name": "Latte" },
+				{ "slug": "cream", "color": "#2A2118", "name": "Cream" },
+				{ "slug": "foam", "color": "#1E1812", "name": "Foam" },
+				{ "slug": "sage", "color": "#5C6B4F", "name": "Sage" }
+			]
+		}
+	},
+	"styles": {
+		"color": {
+			"background": "var(--wp--preset--color--foam)",
+			"text": "var(--wp--preset--color--cream)"
+		},
+		"elements": {
+			"heading": {
+				"color": { "text": "var(--wp--preset--color--latte)" }
+			},
+			"link": {
+				"color": { "text": "var(--wp--preset--color--latte)" }
+			},
+			"button": {
+				"color": {
+					"background": "var(--wp--preset--color--latte)",
+					"text": "var(--wp--preset--color--espresso)"
+				}
+			}
+		}
+	}
+}
